@@ -1,0 +1,69 @@
+ {
+  "scopeName": "source.htsl",
+  "name": "HTSL",
+  "fileTypes": [
+    "htsl"
+  ],
+  "patterns": [
+    {
+      "match": "\\b(if|else|random|loop|goto|exit|pause|function|define)\\b",
+      "name": "keyword.control.htsl"
+    },
+    {
+      "match": "\\b(var|globalvar|teamvar|chat|title|actionBar|sound|houseSpawn|lobby|gamemode|dropItem|enchant|launchTarget|changeVelocity|compassTarget|playerWeather|playerTime|applyLayout|displayMenu|closeMenu|cancelEvent|parkCheck|failParkour|balanceTeam|tp|changeHealth|kill|fullHeal|maxHealth|hungerLevel|xpLevel|giveItem|removeItem|consumeItem|resetInventory|applyPotion|clearEffects|displayNametag|changePlayerGroup|setTeam)\\b",
+      "name": "support.function.action.htsl"
+    },
+    {
+      "match": "\\b(inc|dec|mult|div|set|unset|shl|shr)\\b",
+      "name": "keyword.operator.word.htsl"
+    },
+    {
+      "match": "<<=|>>=|//=|\\+=|-=|\\*=|/=|&=|\\|=|\\^=|==|!=|>=|<=|=>|=|>|<",
+      "name": "keyword.operator.htsl"
+    },
+    {
+      "match": "\\b(hasItem|hasPotion|hasPermission|hasGroup|hasTeam|inRegion|damageCause|blockType|isItem|fishingEnv|doingParkour|isSneaking|isFlying|canPvp|portal|placeholder|health|hunger|damageAmount)\\b",
+      "name": "support.function.condition.htsl"
+    },
+    {
+      "match": "\\b(true|false)\\b",
+      "name": "constant.language.boolean.htsl"
+    },
+    {
+      "match": "\\b\\d+(\\.\\d+)?\\b",
+      "name": "constant.numeric.htsl"
+    },
+    {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.htsl",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.htsl"
+        },
+        {
+          "match": "%[^%\"]+%",
+          "name": "variable.other.placeholder.htsl"
+        }
+      ]
+    },
+    {
+      "match": "%[^%]+%",
+      "name": "variable.other.placeholder.htsl"
+    },
+    {
+      "match": "//.*$",
+      "name": "comment.line.double-slash.htsl"
+    },
+    {
+      "begin": "/\\*",
+      "end": "\\*/",
+      "name": "comment.block.htsl"
+    },
+    {
+      "match": "(?<=\\bgoto |\\bfunction |\\bdefine |\\bvar |\\bglobalvar |\\bteamvar |\\bgamemode )[A-Za-z_][\\w.]*",
+      "name": "variable.parameter.htsl"
+    }
+  ]
+}
