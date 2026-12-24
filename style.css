@@ -20,6 +20,11 @@ footer { padding: 8px; border-top: 1px solid gray; color: #FFFDEB; }
     white-space: pre;
 
 }
+#face {
+  width: 40px;
+  image-rendering: pixelated;
+
+}
 #panes {
   display: flex;
   height: 100vh;
@@ -43,6 +48,29 @@ footer { padding: 8px; border-top: 1px solid gray; color: #FFFDEB; }
   background: transparent;
   color: inherit;
   font: inherit;
+}
+
+#face {
+  padding-left: 6px;
+  padding-top: 0px;
+}
+
+#title {
+  align-self: center;
+  color: #ffca88;
+  padding-left: 10px;
+}
+
+header {
+  display: flex;
+  padding-bottom: 4px;
+}
+
+#headerline {
+  border: none;
+  border-top: 1px solid gray;
+  margin: 0;
+  width: 100%;
 }
 
 .pane { flex: 1; min-width: 0; }
