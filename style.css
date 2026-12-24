@@ -4,4 +4,7 @@
     padding: 12px;
     font: 16px monospace;
     white-space: pre;
+
 }
+body { margin: 0; }
+.CodeMirror { height: 100vh; font-size: 16px; }
