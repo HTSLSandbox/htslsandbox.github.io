@@ -12,3 +12,7 @@ body { margin: 0; overflow: hidden; }
 .pane { flex: 1; min-width: 0; overflow: auto; border-right: 1px solid gray; }
 .pane:first-child { flex: 2; overflow: hidden; }
 .CodeMirror { height: 100%; font-size: 16px; }
+
+body, .CodeMirror, .CodeMirror-gutters { background: #292323; }
+.CodeMirror, .pane { color: #e0e0e0; }
+.CodeMirror-cursor { border-left-color: #e0e0e0; }
