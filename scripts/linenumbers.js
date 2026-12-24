@@ -6,9 +6,7 @@ const editor = CodeMirror.fromTextArea(document.getElementById("code"), {
 try {
   const { createHighlighter } = await import("https://esm.sh/shiki@3");
 
-  const response = await fetch(new URL("../htsl.tmLanguage.json", import.meta.url));
-  if (!response.ok) throw new Error("Grammar file not found: " + response.url);
-  const grammar = await response.json();
+  const response = await fetch(new URL("https://htslsandbox.github.io/htsl.json", import.meta.url));
 
   const shiki = await createHighlighter({
     themes: ["github-dark"],
