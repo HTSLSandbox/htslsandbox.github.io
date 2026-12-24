@@ -52,3 +52,16 @@ footer { padding: 8px; border-top: 1px solid gray; color: #FFFDEB; }
 .CodeMirror-cursor { border-left-color: #e0e0e0; }
 .CodeMirror, .pane { color: #FFFDEB; }
 .CodeMirror-cursor { border-left-color: #e0e0e0; }
+
+body { display: flex; flex-direction: column; height: 100vh; }
+#panes { flex: 1; min-height: 0; height: auto; }
+.CodeMirror { height: 100%; }
+
+.pane {
+  display: flex;
+  flex-direction: column; }
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
