@@ -6,5 +6,9 @@
     white-space: pre;
 
 }
-body { margin: 0; }
-.CodeMirror { height: 100vh; font-size: 16px; }
+body { margin: 0; overflow: hidden; }
+
+#panes { display: flex; height: 100vh; }
+.pane { flex: 1; min-width: 0; overflow: auto; border-right: 1px solid gray; }
+.pane:first-child { flex: 2; overflow: hidden; }
+.CodeMirror { height: 100%; font-size: 16px; }
