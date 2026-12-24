@@ -1,3 +1,4 @@
+
 @font-face {
   font-family: "Menlo";
   src: url("assets/Menlo-Regular.ttf") format("truetype");
@@ -5,8 +6,12 @@
 
 body {
   font-family: "Menlo", monospace;
+  overflow: hidden;
+  margin: 0;
 }
+body, .CodeMirror, .CodeMirror-gutters { background: #292323; }
 
+footer { padding: 8px; border-top: 1px solid gray; color: #FFFDEB; }
 #code {
     width: 500px;
     height: 500px;
@@ -15,13 +20,35 @@ body {
     white-space: pre;
 
 }
-body { margin: 0; overflow: hidden; }
+#panes {
+  display: flex;
+  height: 100vh;
+}
 
-#panes { display: flex; height: 100vh; }
-.pane { flex: 1; min-width: 0; overflow: auto; border-right: 1px solid gray; }
-.pane:first-child { flex: 2; overflow: hidden; }
+#terminal {
+  display: flex;
+  flex-direction: column;
+}
+#output {
+  flex: 1;
+  overflow: auto;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+#command {
+  border: 0;
+  border-top: 1px solid gray;
+  padding: 8px;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.pane { flex: 1; min-width: 0; }
+.pane:first-child { flex: 2; border-right: 1px solid gray; }
+
 .CodeMirror { height: 100vh; font-size: 16px; font-family: "Menlo", monospace; }
-
-body, .CodeMirror, .CodeMirror-gutters { background: #292323; }
+.CodeMirror-cursor { border-left-color: #e0e0e0; }
 .CodeMirror, .pane { color: #FFFDEB; }
 .CodeMirror-cursor { border-left-color: #e0e0e0; }
