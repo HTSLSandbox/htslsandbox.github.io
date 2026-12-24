@@ -1,3 +1,12 @@
+@font-face {
+  font-family: "Menlo";
+  src: url("assets/Menlo-Regular.ttf") format("truetype");
+}
+
+body {
+  font-family: "Menlo", monospace;
+}
+
 #code {
     width: 500px;
     height: 500px;
@@ -14,5 +23,5 @@ body { margin: 0; overflow: hidden; }
 .CodeMirror { height: 100%; font-size: 16px; }
 
 body, .CodeMirror, .CodeMirror-gutters { background: #292323; }
-.CodeMirror, .pane { color: #e0e0e0; }
+.CodeMirror, .pane { color: #d; }
 .CodeMirror-cursor { border-left-color: #e0e0e0; }
