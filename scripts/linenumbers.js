@@ -7,6 +7,7 @@ try {
   const { createHighlighter } = await import("https://esm.sh/shiki@3");
 
   const response = await fetch(new URL("https://htslsandbox.github.io/htsl.json", import.meta.url));
+  const grammar = await response.json();
 
   const shiki = await createHighlighter({
     themes: ["github-dark"],
