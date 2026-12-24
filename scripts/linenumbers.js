@@ -1,42 +1,38 @@
-import grammar from "../htsl.tmLanguage.json" with { type: "json" };
-const editor = CodeMirror.fromTextArea(document.getElementById("code"), {
-  lineNumbers: true,
-  autofocus: true
-});
-import grammar from "./htsl.tmLanguage.json" with { type: "json" };
-import { createHighlighter } from "https://esm.sh/shiki@3";
-
 const editor = CodeMirror.fromTextArea(document.getElementById("code"), {
   lineNumbers: true,
   autofocus: true
 });
 
-const shiki = await createHighlighter({
-  themes: ["github-light"],
-  langs: [{ ...grammar, name: "htsl" }]
-});
+try {
+  const { createHighlighter } = await import("https://esm.sh/shiki@3");
 
-function paint() {
-  const lines = shiki.codeToTokensBase(editor.getValue(), {
-    lang: "htsl",
-    theme: "github-light"
+  const response = await fetch(new URL("../htsl.tmLanguage.json", import.meta.url));
+  if (!response.ok) throw new Error("Grammar file not found: " + response.url);
+  const grammar = await response.json();
+
+  const shiki = await createHighlighter({
+    themes: ["github-dark"],
+    langs: [{ ...grammar, name: "htsl" }]
   });
 
-  editor.operation(() => {
-    editor.getAllMarks().forEach(mark => mark.clear());
-
-    lines.forEach((tokens, line) => {
-      let ch = 0;
-      for (const token of tokens) {
-        const end = ch + token.content.length;
-        editor.markText({ line, ch }, { line, ch: end }, { css: `color: ${token.color}` });
-        ch = end;
-      }
+  function paint() {
+    const lines = shiki.codeToTokensBase(editor.getValue(), { lang: "htsl", theme: "github-dark" });
+    editor.operation(() => {
+      editor.getAllMarks().forEach(mark => mark.clear());
+      lines.forEach((tokens, line) => {
+        let ch = 0;
+        for (const token of tokens) {
+          const end = ch + token.content.length;
+          editor.markText({ line, ch }, { line, ch: end }, { css: `color: ${token.color}` });
+          ch = end;
+        }
+      });
     });
-  });
+  }
 
-  editor.refresh();
+  editor.on("change", paint);
+  paint();
+} catch (error) {
+  console.error(error);
+  alert("Highlighting failed: " + error.message);
 }
-
-editor.on("change", paint);
-paint();
