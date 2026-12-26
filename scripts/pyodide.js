@@ -16,8 +16,10 @@ async function main(){
           const box = document.getElementById("command");
           box.addEventListener("keydown", event => {
             if (event.key !== "Enter" || !ns) return;
-              ns.set("line", box.value);
-              pyodide.runPython(`
+            output.textContent = "";
+            ns = pyodide.toPy({__name__: "sandbox"});
+            pyodide.runPython(source, {globals: ns});
+            ns.set("code", window.editor.getValue());
               box.value = "";
             it = iter([line])
             input = lambda prompt="": next(it)
