@@ -2,6 +2,7 @@ const editor = CodeMirror.fromTextArea(document.getElementById("code"), {
   lineNumbers: true,
   autofocus: true
 });
+window.editor = editor;
 
 try {
   const { createHighlighter } = await import("https://esm.sh/shiki@3");
@@ -35,11 +36,3 @@ try {
   console.error(error);
   alert("Highlighting failed: " + error.message);
 }
-
-document.getElementById("buildbutton").addEventListener("click", async () => {
-  const res = await fetch("http://127.0.0.1:5001/run", {
-  method: "POST",
-  headers: {"Content-Type": "application/json"},
-  body: JSON.stringify({code: editor.getValue()})
-  });
-});
