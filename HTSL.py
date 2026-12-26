@@ -801,10 +801,3 @@ def console():
             call_container(regex.group(1) or "function", regex.group(2))
         except Errors:
             pass
-
-if __name__ == "__main__":
-    try:
-        load(sys.stdin.read())
-        call_container("function", "main")
-    except Errors:
-        pass
