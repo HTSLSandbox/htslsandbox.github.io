@@ -13,6 +13,21 @@ async function main(){
           pyodide.runPython(source, {globals: ns});
           ns.set("code", window.editor.getValue());
           pyodide.runPython('load(code); call_container("function", "main")', {globals: ns});
+
+          const box = document.getElementById("command");
+          box.addEventListener("keydown", event => {
+            if (event.key !== "Enter" || !ns) return;
+              ns.set("line", box.value);
+              pyodide.runPython(`
+            it = iter([line])
+            input = lambda prompt="": next(it)
+            try:
+              console()
+            except StopIteration:
+              pass
+            `, {globals: ns});
+            box.value = "";
+          });
         });
       }
 main();
