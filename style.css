@@ -73,6 +73,24 @@ header {
   width: 100%;
 }
 
+#buildbutton {
+    background-image: url('assets/buildup.png');
+    aspect-ratio:  42 / 11;
+    height: 20px;
+    image-rendering: pixelated;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    border: none;
+    outline: none;
+
+}
+#buildbutton:active {
+    background-image: url('assets/builddown.png');
+    aspect-ratio:  42 / 10;
+}
+
 .pane { flex: 1; min-width: 0; }
 .pane:first-child { flex: 2; border-right: 1px solid gray; }
 
@@ -92,4 +110,10 @@ body { display: flex; flex-direction: column; height: 100vh; }
   flex: 1;
   min-height: 0;
   overflow: auto;
+}
+
+.pane:first-child footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
 }
