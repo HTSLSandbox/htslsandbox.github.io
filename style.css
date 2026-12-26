@@ -93,6 +93,9 @@ header {
     aspect-ratio:  42 / 11;
 }
 
+#command {
+  width: 100%;
+}
 .pane { flex: 1; min-width: 0; }
 .pane:first-child { flex: 2; border-right: 1px solid gray; }
 

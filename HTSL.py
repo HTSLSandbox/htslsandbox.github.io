@@ -755,7 +755,7 @@ CONDITION = re.compile(r'^/set\s+(\w+)\s+(.+)$')
 ARRAY_CMD = re.compile(r'^/(add|remove)\s+(\w+)\s+(.+)$')
 
 def console():
-    print('[CONSOL] Run: /trigger <container> "name" eg. /trigger function "Hello World"')
+    print('[TERMINAL] Run: /trigger <container> "name" eg. /trigger function "Hello World"')
     while True:
         line = input("> ").strip()
         if line == "exit":
@@ -766,36 +766,36 @@ def console():
             name, raw = match.group(1), match.group(2).strip().strip('"')
             if name in boolean_game_state and raw.lower() in ("true", "false"):
                 boolean_game_state[name] = raw.lower() == "true"
-                print(f"[CONSOLE] {name} set to {raw.lower()}")
+                print(f"[TERMINAL] {name} set to {raw.lower()}")
             elif name in game:
                 try:
                     game[name] = float(raw)
-                    print(f"[CONSOLE] {name} set to {game[name]:g}")
+                    print(f"[TERMINAL] {name} set to {game[name]:g}")
                 except ValueError:
-                    print(f"[CONSOLE] {name} needs a number")
+                    print(f"[TERMINAL] {name} needs a number")
             elif name in status:
                 status[name] = raw
-                print(f"[CONSOLE] {name} set to \"{raw}\"")
+                print(f"[TERMINAL] {name} set to \"{raw}\"")
             else:
-                print(f"[CONSOLE] Unknown state: {name}")
+                print(f"[TERMINAL] Unknown state: {name}")
             continue
 
         match = ARRAY_CMD.match(line)
         if match:
             action, name, value = match.group(1), match.group(2), match.group(3).strip().strip('"')
             if name not in arrays:
-                print(f"[CONSOLE] Unknown array game state: {name}")
+                print(f"[TERMINAL] Unknown array game state: {name}")
             elif action == "add":
                 arrays[name].add(value)
-                print(f"[CONSOLE] {value} has been added to \"{name}\"")
+                print(f"[TERMINAL] {value} has been added to \"{name}\"")
             else:
                 arrays[name].discard(value)
-                print(f"[CONSOLE] {value} has been removed from \"{name}\"")
+                print(f"TERMINAL] {value} has been removed from \"{name}\"")
             continue
 
         regex = TRIGGER.match(line)
         if not regex:
-            print("[CONSOLE] Unknown command")
+            print("[TERMINAL] Unknown command")
             continue
         try:
             call_container(regex.group(1) or "function", regex.group(2))
