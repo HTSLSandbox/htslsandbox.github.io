@@ -42,8 +42,7 @@ footer { padding: 8px; border-top: 1px solid gray; color: #FFFDEB; }
 }
 #command {
   border: 0;
-  border-top: 1px solid gray;
-  padding: 8px;
+;';p;okmnnfd  '
   outline: none;
   background: transparent;
   color: inherit;
@@ -63,12 +62,15 @@ footer { padding: 8px; border-top: 1px solid gray; color: #FFFDEB; }
 
 header {
   display: flex;
-  padding-bottom: 4px;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 0;
+  border-bottom: 2px solid gray;
 }
 
 #headerline {
   border: none;
-  border-top: 1px solid gray;
+  border-top: 2px solid gray;
   margin: 0;
   width: 100%;
 }
@@ -88,7 +90,7 @@ header {
 }
 #buildbutton:active {
     background-image: url('assets/builddown.png');
-    aspect-ratio:  42 / 10;
+    aspect-ratio:  42 / 11;
 }
 
 .pane { flex: 1; min-width: 0; }
