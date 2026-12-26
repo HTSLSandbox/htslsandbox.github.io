@@ -13,7 +13,7 @@ async function main(){
           ns = pyodide.toPy({__name__: "sandbox"});
           pyodide.runPython(source, {globals: ns});
           ns.set("code", window.editor.getValue());
-          pyodide.runPython('load(code); call_container("function", "main")', {globals: ns});
+          pyodide.runPython('load(code)', {globals: ns});
         });
 
         const box = document.getElementById("command");
@@ -30,5 +30,5 @@ async function main(){
             `, {globals: ns});
               box.value = "";
           });
-}  
+}
 main();
