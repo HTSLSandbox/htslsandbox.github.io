@@ -32,20 +32,3 @@ async function main(){
           });
 }
 main();
-
-// Script Saving
-
-const SAVE_KEY = "htsl-script";
-try {
-  const saved = localStorage.getItem(SAVE_KEY);
-  if (saved !== null) editor.setValue(saved);
-} catch (e) {
-  console.warn("Couldn't load saved script:", e);
-}
-editor.on("change", () => {
-  try {
-    localStorage.setItem(SAVE_KEY, editor.getValue());
-  } catch (e) {
-    console.warn("Couldn't save script:", e);
-  }
-});
