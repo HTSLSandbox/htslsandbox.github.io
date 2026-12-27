@@ -72,14 +72,14 @@ grammar = r"""
 
     // actions
 
-    ?statement: "var" VARNAME OPERATOR expression       -> operate
-         | "var" VARNAME "unset"                   -> unset
+    ?statement: "var" VARNAME OPERATOR expression BOOLEAN?       -> operate
+         | "var" VARNAME "unset" BOOLEAN? -> unset
 
-         | "globalvar" VARNAME OPERATOR expression -> globaloperate
-         | "globalvar" VARNAME "unset"             -> globalunset
+         | "globalvar" VARNAME OPERATOR expression BOOLEAN? -> globaloperate
+         | "globalvar" VARNAME "unset" BOOLEAN? -> globalunset
 
-         | "teamvar" VARNAME MESSAGE OPERATOR expression -> teamoperate
-         | "teamvar" VARNAME MESSAGE "unset"             -> teamunset
+         | "teamvar" VARNAME MESSAGE OPERATOR expression BOOLEAN? -> teamoperate
+         | "teamvar" VARNAME MESSAGE "unset" BOOLEAN?-> teamunset
 
          | ifaction
 
