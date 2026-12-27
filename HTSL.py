@@ -326,12 +326,10 @@ def check(fcondition):
 
 
 def check_types(left, right, line):
-    numbers = (int, float)
-    if isinstance(left, numbers) and isinstance(right, numbers):
-        return
-
     if type(left) is not type(right):
-        raise Errors(f"Mismatched types (line: {line})")
+        where = f" (line: {line})" if line else ""
+        raise Errors(f"[LOGGER ERROR] Mismatched Types (line: {line})")
+
 # ----------------------------
 # Read Tokens >> Give Output
 # ----------------------------
