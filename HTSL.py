@@ -6,7 +6,7 @@ import operator
 import re
 import random as random_module
 import sys
-
+from lark import v_args
 
 TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|%[^%\n]*%|\b[A-Za-z_]\w*\b')
 DEFINE = re.compile(r'\s*define\s+([A-Za-z_]\w*)\s+(.+)')
@@ -324,18 +324,45 @@ def check(fcondition):
         return COMPARE[operation](resolve_placeholder(text), value)
 
 
-
+def check_types(left, right, line):
+    if type(left) is not type(right):
+        raise TypeError(
+            f"[LOGGER] Mismatched Type : Variable types can't mix (line: {line})"
+        )
 
 # ----------------------------
 # Read Tokens >> Give Output
 # ----------------------------
 class Transformer(Transformer):
+
+
     def var(self, items): return variables.get(str(items[0]), 0)
-    def number(self, items): return float(items[0])
-    def add(self, items):    return items[0] + items[1]
-    def sub(self, items):    return items[0] - items[1]
-    def mul(self, items):    return items[0] * items[1]
-    def div(self, items):    return items[0] / items[1]
+    def number(self, items):
+        text = str(items[0])
+        return float(text) if "." in text else int(text)
+
+    @v_args(meta=True)
+
+    def add(self, meta, items):
+        left, right = items
+        check_types(left, right, meta.line)
+        return left + right
+
+    def sub(self, meta, items):
+        left, right = items
+        check_types(left, right, meta.line)
+        return left - right
+
+    def mul(self, meta, items):
+        left, right = items
+        check_types(left, right, meta.line)
+        return left * right
+
+    def div(self, meta, items):
+        left, right = items
+        check_types(left, right, meta.line)
+        return left / right
+
 
     def lshift(self, items):
         left, right = map(int, items)
@@ -389,7 +416,9 @@ class Transformer(Transformer):
     # - - - - - - - - -
     # CONDITIONS
     # - - - - - - - - -
-    def number_value(self, items): return float(items[0])
+    def number_value(self, items):
+        text = str(items[0])
+        return float(text) if "." in text else int(text)
     def string_value(self, items): return str(items[0])[1:-1]
     def statcondition(self, items): return ("stat", str(items[0]), str(items[1]), items[2])
     def statuscondition(self, items):return ("status", str(items[0]), str(items[1]), items[2])
@@ -408,6 +437,8 @@ class Transformer(Transformer):
     def code(self, items): return list(items)
     def codeblock(self, items):  return items[0]
     def else_block(self, items): return items[0]
+
+
 
 
 
