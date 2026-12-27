@@ -324,12 +324,14 @@ def check(fcondition):
         return COMPARE[operation](resolve_placeholder(text), value)
 
 
-def check_types(left, right, line):
-    if type(left) is not type(right):
-        raise TypeError(
-            f"[LOGGER] Mismatched Type : Variable types can't mix (line: {line})"
-        )
 
+def check_types(left, right, line):
+    numbers = (int, float)
+    if isinstance(left, numbers) and isinstance(right, numbers):
+        return
+
+    if type(left) is not type(right):
+        raise Errors(f"Mismatched types (line: {line})")
 # ----------------------------
 # Read Tokens >> Give Output
 # ----------------------------
