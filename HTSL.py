@@ -710,6 +710,10 @@ def execute(node):
     getattr(actions, name)(children)
 
 def apply_op(store, name, operation, value):
+
+    if operation not in ("set", "="):
+        check_types(current, value, None)
+
     current = store.get(name, 0)
 
     if operation in ("set", "="):
