@@ -768,6 +768,7 @@ def call_container(container, name):
         depth -= 1
 
 def load(code):
+    print("[BUILD] New build deployed successfully!")
     try:
         nodes = Transformer.transform(parser.parse(unroll(preprocess(code))))
     except UnexpectedCharacters as error:
